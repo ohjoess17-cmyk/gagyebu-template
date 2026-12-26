@@ -64,7 +64,12 @@ const main = async () => {
     if (r.code) stop('도구를 내려받지 못했어요. 인터넷을 확인하고 다시 해 주세요.', r.err.trim().split('\n').slice(-8).join('\n'));
   }
 
-  if (flag('--logout')) { await wrangler(['logout']); say('이 컴퓨터에서 Cloudflare 로그아웃을 했어요. 가계부는 그대로 돌아가요.'); return; }
+  if (flag('--logout')) {
+    await wrangler(['logout']);
+    if (jsonIn((await wrangler(['whoami', '--json'])).out)?.loggedIn) stop('로그아웃이 되지 않았어요. 인터넷을 확인하고 다시 해 주세요.');
+    say('이 컴퓨터에서 Cloudflare 로그아웃을 했어요. 가계부는 그대로 돌아가요.');
+    return;
+  }
 
   say('2/6 Cloudflare 로그인 확인');
   let me = jsonIn((await wrangler(['whoami', '--json'])).out);
@@ -181,15 +186,15 @@ const showResult = async ({ origin, code, state, fresh }) => {
 <h1>아이폰에서 이어서 해요</h1>${qr.createSvgTag({ cellSize: 6, margin: 12, scalable: true })}
 <p><small>주소</small><br><a href="${origin}">${origin}</a></p>${code ? `<p><small>설치 암호 (한 번만 써요)</small><br><code>${code}</code></p>` : ''}
 <ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
-<p><small>설정이 끝나면 이 파일은 지워도 돼요. 다른 사람에게 보내지 마세요.</small></p></html>\n`, { mode: 0o600 });
+<p><small>같이 쓰는 사람은 설치 암호 대신 앱에서 만든 <b>기기 등록 코드</b>를 넣어요. 모두 등록했으면 이 파일은 지워도 돼요. 다른 사람에게 보내지 마세요.</small></p></html>\n`, { mode: 0o600 });
   say();
   say(state ? (fresh ? '설치가 끝났어요.' : code ? '설치 암호를 새로 만들었어요.' : '새 판으로 고쳤어요. 기록은 그대로예요.') : '올리기는 끝났는데 주소가 아직 안 열려요. 5분 뒤 아이폰에서 열어 보고, 안 되면 이 명령을 다시 돌려 주세요.');
   say(`주소: ${origin}`);
   if (code) say(`설치 암호: ${code}`);
   say(`아이폰으로 찍을 네모 그림(QR): ${file}`);
   if (!process.env.INSTALL_NO_OPEN) {
-    const [c, a] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '""', file]] : process.platform === 'darwin' ? ['open', [file]] : ['xdg-open', [file]];
-    try { spawn(c, a, { stdio: 'ignore', detached: true, windowsVerbatimArguments: false }).on('error', () => {}).unref(); } catch { /* 창을 못 열어도 위의 주소로 할 수 있다 */ }
+    const [c, a] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '""', `"${file}"`]] : process.platform === 'darwin' ? ['open', [file]] : ['xdg-open', [file]];
+    try { spawn(c, a, { stdio: 'ignore', detached: true, windowsVerbatimArguments: true, windowsHide: true }).on('error', () => {}).unref(); } catch { /* 창을 못 열어도 위의 주소로 할 수 있다 */ }
   }
   if (!state) process.exitCode = 2;
 };

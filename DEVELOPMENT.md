@@ -28,4 +28,4 @@ npm test        # Node 22 이상
 - 무료 요금제의 한계: 요청 하나에 계산 시간 10ms, 바깥 연결 50번. 노션으로 옮기기를 나눠 하는 이유예요.
 - `index.html`의 보안 정책 때문에 바깥 스크립트와 인라인 스크립트는 돌지 않아요.
 - 설치 프로그램은 로그인할 때 권한 다섯 가지(계정·사용자 보기, Workers, D1)만 달라고 해요. `wrangler.mine.jsonc`는 설치할 때 생기는 내 설정이라 나누지 마세요.
-- 공개 저장소로 나눈다면 `.dev.vars.example`이 있어서 Cloudflare의 "Deploy to Cloudflare" 버튼도 쓸 수 있어요. 그때는 `SETUP_CODE`를 그 사람이 직접 정해요.
+- 설치하는 길은 두 가지예요. 컴퓨터에서는 `install.mjs`, 폰에서는 "Deploy to Cloudflare" 버튼. 버튼은 `wrangler.jsonc`, `.dev.vars.example`, `package.json`의 `cloudflare` 설명을 읽어요. 이름 `gagyebu`를 바꾸면 두 길이 서로를 못 알아봐요.
