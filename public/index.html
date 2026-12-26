@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="가계부">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
+<title>가계부</title>
+<!-- 캡처의 글자 읽기: Tesseract.js (Apache-2.0, THIRD_PARTY_NOTICES.md). 캡처로 체크를 쓸 때만 내려받는다. -->
+<meta name="gagyebu-ocr" data-main="js/vendor/tesseract/tesseract.min.js" data-worker="js/vendor/tesseract/worker.min.js" data-core="js/vendor/tesseract/tesseract-core-lstm.wasm.js" data-lang-path="js/vendor/tesseract" data-lang="kor">
+<!-- 폰 알림을 받는 서비스 워커 파일 -->
+<meta name="gagyebu-sw" data-src="sw.js">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app" class="boot"><p class="boot-text">가계부</p></div>
+<noscript>이 앱은 자바스크립트가 켜져 있어야 해요.</noscript>
+<script src="js/client.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

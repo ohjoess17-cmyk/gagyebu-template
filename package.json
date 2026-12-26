@@ -1,0 +1,31 @@
+{
+  "name": "gagyebu-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "우리 집 가계부 앱: Cloudflare 무료 요금제에 각자 설치해서 써요",
+  "license": "MIT",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "test": "node test/run.mjs",
+    "setup": "node install.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.2.1"
+  },
+  "devDependencies": {
+    "qrcode-generator": "2.0.4",
+    "wrangler": "4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "가계부 기록이 들어갈 데이터베이스예요. 그대로 두면 돼요."
+      },
+      "SETUP_CODE": {
+        "description": "**설치 암호**: 8글자 이상으로 직접 정해서 적어 주세요. 앱을 처음 열 때 한 번 물어봐요. 다른 사람이 먼저 가입하지 못하게 막아 줘요."
+      }
+    }
+  }
+}

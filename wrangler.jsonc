@@ -1,0 +1,19 @@
+{
+  // 가계부 서버 설정. 버튼으로 설치하면 Cloudflare가 이 파일을 읽어 주소와 데이터베이스를 만들어 줘요. 고칠 필요 없어요.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gagyebu",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "gagyebu" }
+  ],
+  // 1분마다: 분류를 안 고른 지출이 있으면 폰 알림을 보냄
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true }
+}
