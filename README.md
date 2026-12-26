@@ -18,8 +18,8 @@
 쓰는 AI에게 아래 글을 그대로 붙여 넣어요.
 
 ```text
-https://github.com/ohjoess17-cmyk/gagyebu-template
-이 주소에 있는 AGENTS.md를 먼저 읽고, 거기 적힌 순서대로 우리 집 가계부를 내 계정에 설치해 줘. 내가 할 일은 하나씩 쉽게 알려 줘.
+우리 집 가계부를 내 계정에 설치해 줘. 먼저 아래 안내를 읽고, 거기 적힌 순서대로 해 줘. 내가 할 일은 하나씩 쉽게 알려 줘.
+https://raw.githubusercontent.com/ohjoess17-cmyk/gagyebu-template/main/AGENTS.md
 ```
 
 그다음은 AI가 하나씩 알려 줘요. 가입하기, 허용 누르기, 아이폰 등록은 직접 해요.
@@ -30,12 +30,13 @@ https://github.com/ohjoess17-cmyk/gagyebu-template
 ### 버튼으로 설치하기 (AI도 컴퓨터도 없이)
 
 1. [GitHub](https://github.com/signup)와 [Cloudflare](https://dash.cloudflare.com/sign-up)에 가입하고, 메일로 온 확인까지 마쳐요.
-2. 아래 버튼을 눌러요. GitHub를 연결하라고 하면 허용을 눌러요.
+2. [Workers & Pages 화면](https://dash.cloudflare.com/?to=/:account/workers-and-pages)을 한 번 열어요. 새 계정은 이때 서버 주소가 정해져요.
+3. 아래 버튼을 눌러요. GitHub를 연결하라고 하면 허용(Install, Authorize)을 눌러요.
 
    [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/ohjoess17-cmyk/gagyebu-template)
 
-3. 이름과 데이터베이스는 그대로 두고, **SETUP_CODE** 칸에 설치 암호를 여덟 글자 이상으로 정해 적어요. 앱을 처음 열 때 한 번 써요.
-4. 만들기(Create and deploy)를 누르고 기다리면 `https://gagyebu.○○○.workers.dev` 같은 주소가 나와요.
+4. 이름과 데이터베이스는 그대로 두고, **SETUP_CODE** 칸에 설치 암호를 여덟 글자 이상으로 정해 적어요. 앱을 처음 열 때 한 번 써요.
+5. **Create and deploy**를 누르고 기다리면 `https://gagyebu.○○○.workers.dev` 같은 주소가 나와요.
 
 ### 컴퓨터에서 직접 설치하기
 
@@ -117,7 +118,7 @@ node install.mjs
 
 | 이런 때 | 이렇게 해요 |
 |---|---|
-| 버튼으로 설치하다 실패했어요 | Cloudflare의 **Workers & Pages** 화면을 한 번 열어 주소를 만든 뒤, 다시 배포(Retry)를 눌러요. |
+| 버튼으로 설치하다 실패했어요 | 글에 `workers.dev subdomain`이 있으면 Cloudflare의 **Workers & Pages** 화면을 한 번 열어 주소를 만든 뒤, 실패한 화면에서 **Retry**를 눌러요. |
 | 설치하다 멈췄어요 | 나온 글대로 한 뒤 같은 명령을 다시 돌려요. 여러 번 해도 괜찮아요. |
 | 설치 암호를 잊었어요 | 컴퓨터로 설치했으면 폴더에서 `node install.mjs --new-code`를 돌려요. 버튼으로 설치했으면 Cloudflare의 gagyebu 설정(Variables and Secrets)에서 `SETUP_CODE`를 새로 적어요. |
 | 폰을 잃어버렸어요 | 먼저 다른 기기나 같이 쓰는 사람의 앱에서 등록 코드를 만들어 보세요. 안 되면 위처럼 새 암호를 만든 뒤, 새 폰에서 주소를 열고 **폰을 잃어버렸어요**를 눌러요. |
