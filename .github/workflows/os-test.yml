@@ -1,0 +1,30 @@
+name: os-test
+on: { push: { branches: [os-test] } }
+permissions: { contents: read }
+jobs:
+  t:
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci --no-fund --no-audit
+      - run: node test/calc.test.mjs
+      - run: node test/parse.test.mjs
+      - run: node test/install.test.mjs
+      - name: open the result page (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          grep -q "'/c', 'start', '\"\"', \`\"\${file}\"\`" install.mjs
+          cat > t.mjs <<'E'
+          import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process';
+          const dir = path.resolve('우리 집 가계부 (1)'); fs.mkdirSync(dir); const mark = path.resolve('mark.txt'), file = path.join(dir, 'open me.cmd');
+          fs.writeFileSync(file, `@echo ok> "${mark}"\r\n@exit\r\n`);
+          spawn('cmd', ['/c', 'start', '""', `"${file}"`], { stdio: 'ignore', detached: true, windowsVerbatimArguments: true, windowsHide: true }).unref();
+          for (let i = 0; i < 20 && !fs.existsSync(mark); i++) await new Promise((r) => setTimeout(r, 500));
+          if (!fs.existsSync(mark)) throw new Error('not opened'); console.log('opened');
+          E
+          node t.mjs
