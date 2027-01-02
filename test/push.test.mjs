@@ -39,6 +39,8 @@ assert.equal(await notifyDue(db, { fetchImpl, now: later(50) }), 1);
 assert.equal(sent.length, 1);
 assert.equal(await notifyDue(db, { fetchImpl, now: later(120) }), 0, '한 번만');
 assert.equal(sent[0].init.body, undefined, '지출 내용은 싣지 않는다');
+// 애플은 Topic이 붙은 알림을 거절한다
+assert.equal(Object.keys(sent[0].init.headers).some((k) => k.toLowerCase() === "topic"), false);
 const [, jwt, k] = /^vapid t=([^,]+), k=(.+)$/.exec(sent[0].init.headers.Authorization);
 const [h, c, sig] = jwt.split('.');
 const key = await crypto.subtle.importKey('raw', Buffer.from(k, 'base64url'), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);

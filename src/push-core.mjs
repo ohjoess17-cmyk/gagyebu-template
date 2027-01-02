@@ -72,13 +72,13 @@ export const makePush = ({ admin, fetchImpl, subject, now = () => Date.now() }) 
     for (const s of subs) {
       try {
         if (!allowedEndpoint(s.endpoint)) throw new Error("endpoint not allowed");
+        // Topic은 넣지 않는다: 애플이 BadWebPushTopic으로 알림을 모두 거절한다. 하나로 합치는 일은 서비스 워커의 tag가 한다.
         const res = await doFetch(s.endpoint, {
           method: "POST",
           headers: {
             Authorization: `vapid t=${await tokenFor(row, new URL(s.endpoint).origin)}, k=${row.public_key}`,
             TTL: "86400",
             Urgency: "high",
-            Topic: "uncategorized",
           },
         });
         if (res.status === 404 || res.status === 410) {
